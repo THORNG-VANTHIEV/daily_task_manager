@@ -205,9 +205,9 @@ class _TaskDetailContent extends StatelessWidget {
       ),
     );
     if (confirmed == true && task.id != null) {
+      Get.back();
       await taskController.removeTask(task.id!);
       Get.find<DashboardController>().loadStats();
-      Get.back();
     }
   }
 }

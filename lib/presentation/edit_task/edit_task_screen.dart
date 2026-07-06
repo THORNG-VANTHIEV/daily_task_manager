@@ -9,6 +9,7 @@ import '../../shared/widgets/app_button.dart';
 import '../../shared/widgets/app_text_field.dart';
 import '../home/controllers/task_controller.dart';
 import '../category/category_controller.dart';
+import '../../app/routes/app_routes.dart';
 
 class EditTaskScreen extends StatefulWidget {
   const EditTaskScreen({super.key});
@@ -231,7 +232,8 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
     await Get.find<TaskController>().editTask(updated);
     if (mounted) {
       setState(() => _isSaving = false);
-      Get.back();
+      FocusScope.of(context).unfocus();
+      Get.until((route) => route.settings.name == AppRoutes.home);
     }
   }
 }

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Daily Task Manager</string>
+	<string>Daily Task</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -68,7 +68,7 @@
 	</array>
 	<!-- Notification permission usage description -->
 	<key>NSUserNotificationUsageDescription</key>
-	<string>Daily Task Manager uses notifications to remind you about your tasks and daily goals.</string>
+	<string>Daily Task uses notifications to remind you about your tasks and daily goals.</string>
 	<!-- Background modes for local notifications -->
 	<key>UIBackgroundModes</key>
 	<array>

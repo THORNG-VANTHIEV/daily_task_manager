@@ -3,7 +3,7 @@ class AppConstants {
   AppConstants._();
 
   // App info
-  static const String appName = 'Daily Task Manager';
+  static const String appName = 'Daily Task';
   static const String appVersion = '1.0.0';
 
   // Database

@@ -9,6 +9,7 @@ import '../../shared/widgets/app_button.dart';
 import '../../shared/widgets/app_text_field.dart';
 import '../home/controllers/task_controller.dart';
 import '../category/category_controller.dart';
+import '../../app/routes/app_routes.dart';
 
 class AddTaskScreen extends StatefulWidget {
   const AddTaskScreen({super.key});
@@ -47,7 +48,24 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New Task')),
+      appBar: AppBar(
+        title: const Text('New Task'),
+        actions: [
+          IconButton(
+            icon: Icon(
+              Theme.of(context).brightness == Brightness.dark
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            tooltip: 'Toggle Theme',
+            onPressed: () {
+              Get.changeThemeMode(
+                Get.isDarkMode ? ThemeMode.light : ThemeMode.dark,
+              );
+            },
+          ),
+        ],
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -218,7 +236,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     await Get.find<TaskController>().addTask(task);
     if (mounted) {
       setState(() => _isSaving = false);
-      Get.back();
+      FocusScope.of(context).unfocus();
+      Get.until((route) => route.settings.name == AppRoutes.home);
     }
   }
 }

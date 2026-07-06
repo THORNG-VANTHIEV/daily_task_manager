@@ -22,6 +22,19 @@ class HomeScreen extends StatelessWidget {
           title: const Text('Daily Tasks'),
           actions: [
             IconButton(
+              icon: Icon(
+                Theme.of(context).brightness == Brightness.dark
+                    ? Icons.light_mode
+                    : Icons.dark_mode,
+              ),
+              tooltip: 'Toggle Theme',
+              onPressed: () {
+                Get.changeThemeMode(
+                  Get.isDarkMode ? ThemeMode.light : ThemeMode.dark,
+                );
+              },
+            ),
+            IconButton(
               icon: const Icon(Icons.category_outlined),
               tooltip: 'Categories',
               onPressed: () => Get.toNamed(AppRoutes.category),

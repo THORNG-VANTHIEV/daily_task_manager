@@ -8,6 +8,7 @@ import '../../../domain/usecases/update_task.dart';
 import '../../../domain/usecases/delete_task.dart';
 import '../../../domain/usecases/complete_task.dart';
 import '../../../data/services/notification_service.dart';
+import 'dashboard_controller.dart';
 
 enum SortBy { dueDate, priority, createdDate }
 
@@ -75,6 +76,7 @@ class TaskController extends GetxController {
       final newTask = task.copyWith(id: id);
       _allTasks.insert(0, newTask);
       _applyFilters();
+      _notifyDashboard();
       await _scheduleNotifications(newTask);
       Get.snackbar('Success', 'Task created!',
           snackPosition: SnackPosition.BOTTOM);
@@ -90,6 +92,7 @@ class TaskController extends GetxController {
       final idx = _allTasks.indexWhere((t) => t.id == task.id);
       if (idx != -1) _allTasks[idx] = updated;
       _applyFilters();
+      _notifyDashboard();
       if (task.id != null) {
         await notificationService.cancelAllRemindersForTask(task.id!);
       }
@@ -106,7 +109,10 @@ class TaskController extends GetxController {
       await deleteTask(id);
       _allTasks.removeWhere((t) => t.id == id);
       _applyFilters();
-      await notificationService.cancelAllRemindersForTask(id);
+      _notifyDashboard();
+      try {
+        await notificationService.cancelAllRemindersForTask(id);
+      } catch (_) {}
       Get.snackbar('Deleted', 'Task removed.',
           snackPosition: SnackPosition.BOTTOM);
     } catch (e) {
@@ -123,6 +129,7 @@ class TaskController extends GetxController {
         _allTasks[idx] = task.copyWith(isCompleted: newStatus);
       }
       _applyFilters();
+      _notifyDashboard();
     } catch (e) {
       Get.snackbar('Error', 'Failed to update status: $e');
     }
@@ -218,5 +225,13 @@ class TaskController extends GetxController {
       notificationService.scheduleTaskReminder(task),
       notificationService.scheduleDueDateReminder(task),
     ]);
+  }
+
+  void _notifyDashboard() {
+    try {
+      if (Get.isRegistered<DashboardController>()) {
+        Get.find<DashboardController>().loadStats();
+      }
+    } catch (_) {}
   }
 }

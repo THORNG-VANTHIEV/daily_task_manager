@@ -17,26 +17,32 @@ class AppPages {
       name: AppRoutes.splash,
       page: () => const SplashScreen(),
       binding: InitialBinding(),
+      transition: Transition.fadeIn,
     ),
     GetPage(
       name: AppRoutes.home,
       page: () => const HomeScreen(),
+      transition: Transition.rightToLeftWithFade,
     ),
     GetPage(
       name: AppRoutes.addTask,
       page: () => const AddTaskScreen(),
+      transition: Transition.rightToLeftWithFade,
     ),
     GetPage(
       name: AppRoutes.editTask,
       page: () => const EditTaskScreen(),
+      transition: Transition.rightToLeftWithFade,
     ),
     GetPage(
       name: AppRoutes.taskDetail,
       page: () => const TaskDetailScreen(),
+      transition: Transition.rightToLeftWithFade,
     ),
     GetPage(
       name: AppRoutes.category,
       page: () => const CategoryScreen(),
+      transition: Transition.rightToLeftWithFade,
     ),
   ];
 }

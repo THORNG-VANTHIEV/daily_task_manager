@@ -22,8 +22,12 @@ Future<void> main() async {
   final binding = InitialBinding();
   binding.dependencies();
 
-  // Initialize notification service
-  await Get.find<NotificationService>().initialize();
+  // Initialize notification service safely
+  try {
+    await Get.find<NotificationService>().initialize();
+  } catch (e) {
+    debugPrint('Notification init error: $e');
+  }
 
   runApp(const DailyTaskApp());
 }
@@ -41,7 +45,7 @@ class DailyTaskApp extends StatelessWidget {
       themeMode: ThemeMode.system,
       initialRoute: AppRoutes.splash,
       getPages: AppPages.pages,
-      defaultTransition: Transition.cupertino,
+      defaultTransition: Transition.rightToLeftWithFade,
       transitionDuration:
           const Duration(milliseconds: AppConstants.animationDurationMs),
     );
